@@ -113,6 +113,163 @@ button{font-family:inherit;cursor:pointer;border:0;font-weight:900;touch-action:
  .list-foot{padding:4px;margin-top:5px}
  .decor{width:clamp(90px,19vw,190px);opacity:.9}
 }
+
+/* iPhone・スマートフォン横向き専用レイアウト */
+@media screen and (orientation: landscape) and (max-height: 500px){
+  html, body{height:100%; min-height:0; overflow:hidden}
+  body{background-attachment:scroll}
+  .app{
+    width:100%;
+    height:100vh;
+    height:100dvh;
+    min-height:0;
+    padding:4px 8px;
+    gap:4px;
+  }
+  header{
+    flex:0 0 38px;
+    height:38px;
+    min-height:38px;
+  }
+  .title-wrap{
+    gap:7px;
+    padding:1px 13px;
+    border-width:2px;
+    border-radius:13px;
+    box-shadow:0 2px 0 #6e2714,0 0 0 2px #ffe8a3;
+  }
+  .title-mark{font-size:21px}
+  h1{font-size:clamp(19px,5.2vh,29px); line-height:1.05}
+  .main{
+    flex:1 1 auto;
+    min-height:0;
+    grid-template-columns:minmax(0, 0.88fr) minmax(0, 1.12fr);
+    gap:8px;
+  }
+  .panel{
+    min-width:0;
+    min-height:0;
+    padding:5px 7px;
+    border-width:2px;
+    border-radius:12px;
+    box-shadow:0 0 0 1px #fff1bd,0 3px 0 #741b18,0 5px 10px #48200b44;
+  }
+  .panel:before{inset:3px;border-radius:8px}
+  .panel-head{
+    flex:0 0 auto;
+    font-size:clamp(11px,2.8vh,16px);
+    line-height:1.15;
+    padding:4px 5px;
+    margin:0 0 4px;
+    border-radius:7px;
+  }
+  .draw-panel{justify-content:flex-start}
+  .ball-area{flex:1 1 auto;min-height:0}
+  .ball{
+    width:min(25vh, 21vw, 180px);
+    max-width:100%;
+    border-width:4px;
+    box-shadow:inset -7px -9px 14px #a84b0b66,inset 5px 5px 10px #fff9b8,0 0 0 2px #c77c18,0 4px 9px #71350a66;
+    font-size:clamp(45px,10vh,86px);
+  }
+  .draw-btn,.bingo-btn{
+    flex:0 0 auto;
+    width:min(94%,360px);
+    line-height:1.1;
+    border-width:2px;
+    border-radius:8px;
+    letter-spacing:.02em;
+  }
+  .draw-btn{
+    font-size:clamp(14px,3.4vh,20px);
+    padding:6px 4px;
+    margin:3px 0 5px;
+    box-shadow:0 2px 0 #671018,inset 0 1px 0 #ffb6a0;
+  }
+  .bingo-btn{
+    font-size:clamp(13px,3.1vh,18px);
+    padding:5px 4px;
+    margin:0 0 5px;
+    box-shadow:0 2px 0 #8b4c0a,inset 0 1px 0 white;
+  }
+  .bottom-controls{
+    flex:0 0 auto;
+    flex-wrap:nowrap;
+    gap:4px;
+  }
+  .remaining{
+    white-space:nowrap;
+    padding:4px 6px;
+    font-size:clamp(10px,2.4vh,14px);
+    border-width:1px;
+  }
+  .remaining strong{font-size:1.15em}
+  .small-btn{
+    white-space:nowrap;
+    padding:5px 6px;
+    font-size:clamp(10px,2.3vh,13px);
+    border-width:1px;
+    border-radius:6px;
+    box-shadow:0 2px 0 #641018;
+  }
+  .number-grid{
+    flex:1 1 auto;
+    min-height:0;
+    grid-template-columns:repeat(10,minmax(0,1fr));
+    grid-template-rows:repeat(8,minmax(0,1fr));
+    gap:clamp(2px,.45vw,5px);
+  }
+  .num{
+    min-width:0;
+    min-height:0;
+    border-radius:4px;
+    font-size:clamp(11px,3.1vh,18px);
+    line-height:1;
+    border-width:1px;
+  }
+  .num.called,.num.latest{border-width:1px}
+  .list-foot{
+    flex:0 0 auto;
+    margin-top:4px;
+    padding:4px 3px;
+    font-size:clamp(10px,2.5vh,14px);
+    line-height:1.1;
+    border-width:1px;
+    border-radius:6px;
+  }
+  /* 飾りは操作領域にかぶらないよう、横画面では控えめに */
+  .decor{
+    width:clamp(54px,12vh,100px);
+    opacity:.78;
+    filter:drop-shadow(0 2px 4px #6a351b44);
+  }
+  .decor.tl{top:0;left:0}
+  .decor.tr{top:0;right:0}
+  .decor.bl{bottom:0;left:0}
+  .decor.br{bottom:0;right:0}
+  .bingo-message{padding:18px 28px;border-width:4px}
+  .bingo-message h2{font-size:clamp(55px,16vh,100px)}
+  .bingo-message p{font-size:clamp(16px,4vh,25px);margin:8px 0 0}
+  .close-bingo{margin-top:10px;padding:7px 18px;font-size:14px}
+}
+
+/* 特に横幅が狭い端末の横向き */
+@media screen and (orientation: landscape) and (max-height: 500px) and (max-width: 700px){
+  .app{padding:3px 5px;gap:3px}
+  .main{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:5px}
+  .panel{padding:4px}
+  .panel-head{font-size:11px;padding:3px 2px}
+  .ball{width:min(22vh,19vw,135px);font-size:clamp(40px,9vh,65px)}
+  .draw-btn{font-size:13px;padding:5px 2px}
+  .bingo-btn{font-size:12px;padding:4px 2px}
+  .remaining{font-size:9px;padding:3px 4px}
+  .small-btn{font-size:9px;padding:4px}
+  .number-grid{gap:2px}
+  .num{font-size:clamp(9px,2.8vh,13px)}
+  .list-foot{font-size:9px;padding:3px 1px}
+  .decor{width:clamp(42px,10vh,70px);opacity:.68}
+}
+
 </style>
 </head>
 <body>
